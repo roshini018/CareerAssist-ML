@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{'What-if analysis' if scenario else 'New assessment'}} · CareerAssist{% endblock %}
+{% block content %}
+<header class="page-head"><div><p class="eyebrow">{{'Scenario lab' if scenario else 'Student profile'}}</p><h1>{{'What-if analysis' if scenario else 'New assessment'}}</h1><p>{{'Change any inputs and compare against your latest assessment. Nothing is saved.' if scenario else 'Enter your academic and skill information. Each submission is saved to your history.'}}</p></div>{% if scenario %}<a class="button outline" href="{{url_for('scenario')}}">Reset to saved profile</a>{% endif %}</header>
+{% if scenario and result %}<div class="metrics">
+<div class="panel"><small>Baseline placement estimate</small><strong class="big">{{baseline.probability|pct}}</strong></div>
+<div class="panel"><small>Scenario placement estimate</small><strong class="big">{{result.probability|pct}}</strong></div>
+<div class="panel"><small>Modeled change</small><strong class="big {{'green' if result.probability>=baseline.probability else 'rose'}}">{{'%+.1f'|format((result.probability-baseline.probability)*100)}} pp</strong><p>Legacy salary: {{baseline.salary|money}} → {{result.salary|money}}</p></div>
+</div>{% if result.warnings or baseline.warnings %}<div class="alert error">One or both profiles are outside observed training coverage. Comparison may be unreliable.{% if result.warnings %} Scenario inputs: {% for w in result.warnings %}{{w.label}} {% endfor %}.{% endif %}</div>{% endif %}{% endif %}
+<form method="post" class="panel profile-form"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<div class="form-grid">
+{% for key,field in FIELDS.items() %}
+<label>{{field[0]}}{% if key in BINARY %}<select name="{{key}}"><option value="0" {{'selected' if profile.get(key)|int==0}}>No</option><option value="1" {{'selected' if profile.get(key)|int==1}}>Yes</option></select>{% else %}<input type="number" min="{{field[1]}}" max="{{field[2]}}" step="{{field[3]}}" name="{{key}}" value="{{profile.get(key,'')}}" required>{% endif %}</label>
+{% endfor %}
+</div><div class="form-footer"><p>Use accurate information. Predictions are based on a historical dataset, not individual hiring decisions.</p><button class="button" type="submit">{{'Compare scenario' if scenario else 'Run assessment'}}</button></div></form>
+{% endblock %}

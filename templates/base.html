@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}CareerAssist ML{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% if current_user.is_authenticated %}
+<div class="shell">
+<aside>
+<a class="brand" href="{{ url_for('dashboard') }}"><span class="logo">CA</span>CareerAssist <small>ML</small></a>
+<nav>
+{% for endpoint,label in [('dashboard','Overview'),('predict','New assessment'),('scenario','What-if analysis'),('history','Prediction history'),('graphs','Model evaluation')] %}
+<a class="{{ 'active' if request.endpoint==endpoint }}" href="{{ url_for(endpoint) }}">{{ label }}</a>
+{% endfor %}
+</nav>
+<div class="account"><div class="avatar">{{ current_user.name[0]|upper }}</div><div><strong>{{ current_user.name }}</strong><small>Student workspace</small></div></div>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="quiet" type="submit">Sign out</button></form>
+</aside>
+<main class="main">
+{% else %}
+<header class="public-header"><a class="brand" href="{{ url_for('index') }}"><span class="logo">CA</span>CareerAssist <small>ML</small></a><nav><a href="{{ url_for('login') }}">Sign in</a><a class="button" href="{{ url_for('signup') }}">Create account</a></nav></header>
+<main class="public">
+{% endif %}
+{% for category,message in get_flashed_messages(with_categories=true) %}<div class="alert {{category}}" role="status">{{message}}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+{% if current_user.is_authenticated %}</div>{% endif %}
+</body></html>

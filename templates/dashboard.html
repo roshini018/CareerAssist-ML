@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Overview · CareerAssist{% endblock %}
+{% block content %}
+<header class="page-head"><div><p class="eyebrow">Your workspace</p><h1>Placement overview</h1><p>Review your latest model-based assessment.</p></div><a class="button" href="{{url_for('predict')}}">New assessment</a></header>
+{% if not result %}
+<div class="panel empty"><h2>No assessments yet</h2><p>Enter your academic and skill profile to see your first placement estimate.</p><a class="button" href="{{url_for('predict')}}">Analyze profile</a></div>
+{% else %}
+{% if stale %}<div class="alert">Your saved assessment used an older model. The explanation below reflects the current model; save a new assessment to update history.</div>{% endif %}
+<div class="metrics">
+<div class="panel"><small>Placement estimate</small><strong class="big">{{result.probability|pct}}</strong><div class="bar-track"><div class="bar" style="width:{{result.probability*100}}%"></div></div><p>{{result.label}}</p></div>
+<div class="panel"><small>Legacy salary estimate</small><strong class="big">{{result.salary|money}}</strong><p>Original regression model; independently unverified.</p></div>
+<div class="panel"><small>Model</small><strong class="medium">{{report.selected_model}}</strong><p>Held-out ROC-AUC: {{'%.3f'|format(report.holdout.roc_auc)}}</p></div>
+</div>
+{% if result.warnings %}<div class="alert error"><strong>Outside training coverage.</strong> Interpret this result cautiously: {% for w in result.warnings %}{{w.label}} ({{w.value}}; range {{w.low}}–{{w.high}}){% if not loop.last %}; {% endif %}{% endfor %}.</div>{% endif %}
+<div class="two-col"><section class="panel"><h2>What influenced this estimate?</h2><p>Change one feature to its training median while keeping the other inputs unchanged. Positive values mean your input raises the model estimate relative to that reference.</p>
+{% for effect in result.local_effects %}<div class="effect"><div><strong>{{effect.label}}</strong><small>{{effect.value}} vs reference {{effect.reference}}</small></div><div class="effect-track"><span class="effect-fill {{'positive' if effect.delta>=0 else 'negative'}}" style="width:{{[effect.delta|abs,100]|min}}%"></span></div><strong class="{{'green' if effect.delta>=0 else 'rose'}}">{{'%+.1f'|format(effect.delta)}} pp</strong></div>{% endfor %}
+<p class="note">Local sensitivity is not a causal explanation; feature interactions can change these effects.</p></section>
+<section class="panel"><h2>Model-informed next steps</h2><p>Possible single-input changes tested within observed training ranges, ordered by modeled uplift.</p>
+{% for tip in result.suggestions %}<div class="tip"><strong>{{tip.label}}</strong><span>{{tip['from']}} → {{tip.to}}</span><span class="green">+{{'%.1f'|format(tip.delta)}} pp</span></div>{% else %}<p>No reliable in-range suggestions for this profile. Use scenario analysis to explore alternatives.</p>{% endfor %}
+<a class="button outline" href="{{url_for('scenario')}}">Open what-if analysis</a><p class="note">Simulations are not promises of placement or recommendations to manipulate credentials.</p>
+</section></div>
+{% endif %}
+{% endblock %}

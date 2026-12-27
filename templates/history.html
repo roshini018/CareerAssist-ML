@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}History · CareerAssist{% endblock %}
+{% block content %}
+<header class="page-head"><div><p class="eyebrow">Progress tracking</p><h1>Prediction history</h1><p>Compare up to 100 of your saved assessments. Scenarios are not saved.</p></div><a class="button" href="{{url_for('predict')}}">New assessment</a></header>
+<div class="panel table-wrap">
+{% if records %}<table><thead><tr><th>Date (UTC)</th><th>CGPA</th><th>Internships</th><th>Projects</th><th>Placement estimate</th><th>Legacy salary</th><th>Model version</th></tr></thead><tbody>{% for r in records %}<tr><td>{{r.created_at.strftime('%d %b %Y, %H:%M')}}</td><td>{{r.profile.CGPA}}</td><td>{{r.profile.Internships}}</td><td>{{r.profile.Projects}}</td><td><strong>{{r.probability|pct}}</strong></td><td>{{r.salary|money}}</td><td><code>{{r.model_version}}</code></td></tr>{% endfor %}</tbody></table>{% else %}<p>No saved assessments yet.</p>{% endif %}
+<p class="note">Changes can reflect updated inputs or model revisions, not actual changes to placement chances. Salary metrics have not been independently validated.</p>
+</div>
+{% endblock %}

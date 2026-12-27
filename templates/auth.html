@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{'Create account' if signup else 'Sign in'}} · CareerAssist{% endblock %}
+{% block content %}
+<div class="auth panel"><h1>{{'Create your account' if signup else 'Welcome back'}}</h1><p>{{'Save and compare your own assessments.' if signup else 'Sign in to your student workspace.'}}</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+{% if signup %}<label>Name<input name="name" required maxlength="100" autocomplete="name"></label>{% endif %}
+<label>Email<input name="email" type="email" maxlength="254" required autocomplete="email"></label>
+<label>Password<input name="password" type="password" minlength="{{8 if signup else 1}}" maxlength="128" required autocomplete="{{'new-password' if signup else 'current-password'}}"></label>
+<button class="button" type="submit">{{'Create account' if signup else 'Sign in'}}</button>
+</form>
+<p>{% if signup %}Already registered? <a href="{{url_for('login')}}">Sign in</a>{% else %}New to CareerAssist? <a href="{{url_for('signup')}}">Create an account</a>{% endif %}</p></div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+<div><p class="eyebrow">PLACEMENT INTELLIGENCE</p><h1>Understand your<br>placement readiness.</h1><p class="lead">Explore how your academic and skill profile relates to predicted placement outcomes. Compare alternative scenarios and follow your progress over time.</p><a class="button" href="{{url_for('signup')}}">Start assessment</a><a class="secondary-link" href="{{url_for('login')}}">Already have an account?</a></div>
+<div class="hero-panel panel"><span class="eyebrow">MODEL EVALUATION</span><h2>{{report.selected_model}}</h2><div class="metric-pair"><div><small>Held-out ROC-AUC</small><strong>{{'%.3f'|format(report.holdout.roc_auc)}}</strong></div><div><small>Held-out accuracy</small><strong>{{report.holdout.accuracy|pct}}</strong></div></div><div class="line"></div><p>Trained with {{'{:,}'.format(report.deduplicated_rows)}} distinct labelled records and evaluated on profiles excluded from training.</p><div class="bar-track"><div class="bar" style="width:{{report.holdout.accuracy*100}}%"></div></div><small>Historical data; estimates are not guarantees.</small></div>
+</section>
+<div class="features">{% for title,desc in [('Explain predictions','Compare your features against the model’s training references.'),('Test what-if scenarios','Change inputs without overwriting your saved assessment.'),('Track your progress','Review your previous assessments and model versions.')] %}<article class="panel"><h3>{{title}}</h3><p>{{desc}}</p></article>{% endfor %}</div>
+{% endblock %}

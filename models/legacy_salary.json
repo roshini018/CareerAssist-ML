@@ -1,0 +1,55 @@
+{
+  "type": "legacy_linear_regression",
+  "features": [
+    "CGPA",
+    "Internships",
+    "Projects",
+    "Workshops/Certifications",
+    "AptitudeTestScore",
+    "SoftSkillsRating",
+    "ExtracurricularActivities",
+    "PlacementTraining",
+    "SSC_Marks",
+    "HSC_Marks"
+  ],
+  "coefficients": [
+    21580.964834507933,
+    11665.869631996266,
+    7726.315328798487,
+    -249.18576801524432,
+    4965.594846055807,
+    705.8242715323277,
+    134.75956924457114,
+    209.49556309025957,
+    304.66853037840247,
+    -55.856760176412536
+  ],
+  "intercept": 445998.3203712013,
+  "mean": [
+    8.016487967595902,
+    1.253037884203002,
+    2.5115558732427923,
+    1.3983797950917323,
+    84.45580176316416,
+    4.530760066714319,
+    0.8649035025017869,
+    0.9004050512270669,
+    74.92065761258041,
+    79.80557541100787
+  ],
+  "scale": [
+    0.5471478308309619,
+    0.7105981075638277,
+    0.7487086078687207,
+    0.9063760303343722,
+    6.16798924364829,
+    0.3176931966719194,
+    0.3418266137414235,
+    0.29945917075930384,
+    8.74964281901417,
+    7.628548101481514
+  ],
+  "source": "Original supplied best_salary_reg.pkl and scaler_sal.pkl",
+  "verified_metrics": null,
+  "units": "INR per annum (original application convention)"
+}
